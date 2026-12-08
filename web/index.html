@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Phytosanitary &amp; Fumigation Organizer · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Phyto &amp; Fumigation <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your data is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero noprint">
+    <p class="eyebrow">Agri export · India and the Philippines</p>
+    <h1>Phytosanitary and fumigation organizer</h1>
+    <p class="lede">What the destination asks for, a drafted plant-quarantine application, every fumigation and treatment certificate checked against its schedule, and the date you must book the inspection to make the vessel.</p>
+    <div class="who">
+      <span class="pill">Agri and processed-plant-product exporters</span>
+      <span class="pill reg">IPPC · ISPM 12 · ISPM 15 · ISPM 32 · DIP Act 1914 · PD 1433</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="siteline noprint">
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or look ahead to a date</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg noprint" aria-label="Sections">
+    <button type="button" data-tab="board" aria-pressed="true">Shipments</button>
+    <button type="button" data-tab="shipment" aria-pressed="false">Shipment</button>
+    <button type="button" data-tab="treatments" aria-pressed="false">Treatment certificates</button>
+    <button type="button" data-tab="rules" aria-pressed="false">Destination rules</button>
+    <button type="button" data-tab="schedules" aria-pressed="false">Schedules</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Exporter &amp; settings</button>
+  </nav>
+
+  <p class="flash noprint" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- shipments board -->
+  <section class="card panel" id="panel-board">
+    <h2>Shipments, most urgent first</h2>
+    <div class="btnrow"><button class="btn primary" type="button" id="new-shipment">New shipment</button></div>
+    <div class="tablewrap">
+      <table class="breakdown board" id="board-table">
+        <thead><tr><th>Status</th><th>Shipment</th><th>Sails</th><th>Phyto</th><th>Treatments</th><th>Next step</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="board-empty" hidden>No shipments yet. Add one with <strong>New shipment</strong>.</p>
+    <p class="note">Overdue means a step's latest date has passed; due means it falls inside your reminder window. Dates are worked backwards from the cargo cut-off using your own lead times under Exporter &amp; settings.</p>
+  </section>
+
+  <!-- one shipment -->
+  <section class="card panel" id="panel-shipment" hidden>
+    <h2 class="noprint" id="shipment-title">New shipment</h2>
+    <form id="shipment-form" class="noprint" autocomplete="off">
+      <input type="hidden" name="id" data-type="int">
+      <div class="row3">
+        <div class="field"><label for="s-ref">Reference <span class="hint">invoice, booking or lot</span></label><input type="text" id="s-ref" name="ref" required></div>
+        <div class="field"><label for="s-dest">Destination country</label><input type="text" id="s-dest" name="destination" required list="countries"></div>
+        <div class="field"><label for="s-commodity">Commodity</label><input type="text" id="s-commodity" name="commodity" required list="commodities"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-botanical">Botanical name</label><input type="text" id="s-botanical" name="botanicalName"></div>
+        <div class="field"><label for="s-category">Commodity category <span class="hint">ISPM 32</span></label>
+          <select id="s-category" name="category" data-type="int">
+            <option value="0">Not set</option>
+            <option value="1">1 — processed, no pest risk (e.g. roasted, cooked, sealed)</option>
+            <option value="2">2 — processed, some risk (e.g. dried, cut)</option>
+            <option value="3">3 — not processed, for consumption</option>
+            <option value="4">4 — plants or seeds for planting</option>
+          </select></div>
+        <div class="field"><label for="s-wood">Wood packaging</label>
+          <select id="s-wood" name="wood">
+            <option value="none">None (cartons, plastic, bulk)</option>
+            <option value="solid">Solid wood pallets, crates or dunnage</option>
+            <option value="processed">Processed wood only (plywood, OSB)</option>
+          </select></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-qty">Quantity declared</label><input type="text" id="s-qty" name="quantity"></div>
+        <div class="field"><label for="s-pkgs">Number and description of packages</label><input type="text" id="s-pkgs" name="packages"></div>
+        <div class="field"><label for="s-marks">Distinguishing marks</label><input type="text" id="s-marks" name="marks"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-origin">Place of origin</label><input type="text" id="s-origin" name="origin"></div>
+        <div class="field"><label for="s-consignee">Consignee name and address</label><input type="text" id="s-consignee" name="consignee"></div>
+        <div class="field"><label for="s-conv">Means of conveyance</label><input type="text" id="s-conv" name="conveyance"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-exit">Port of exit</label><input type="text" id="s-exit" name="portOfExit"></div>
+        <div class="field"><label for="s-entry">Point of entry</label><input type="text" id="s-entry" name="portOfEntry"></div>
+        <div class="field"><label for="s-etd">Sailing (ETD)</label><div class="inp"><input type="date" id="s-etd" name="etd"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-cutoff">Cargo cut-off</label><div class="inp"><input type="date" id="s-cutoff" name="cutoff"></div></div>
+        <div class="field"><label for="s-fum">Fumigator booked on</label><div class="inp"><input type="date" id="s-fum" name="fumigatorOn"></div></div>
+        <div class="field"><label for="s-insp">Inspection booked for</label><div class="inp"><input type="date" id="s-insp" name="inspectionOn"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-phyto">Phyto certificate number</label><input type="text" id="s-phyto" name="phytoNo"></div>
+        <div class="field"><label for="s-phyto-on">Phyto issued on</label><div class="inp"><input type="date" id="s-phyto-on" name="phytoIssuedOn"></div></div>
+        <div class="field"><label for="s-notes">Notes</label><input type="text" id="s-notes" name="notes"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save shipment</button>
+        <button class="btn ghost" type="button" id="shipment-delete" hidden>Delete</button>
+      </div>
+    </form>
+    <div id="shipment-detail"></div>
+  </section>
+
+  <!-- treatment certificates -->
+  <section class="card panel" id="panel-treatments" hidden>
+    <h2>Fumigation and treatment certificates</h2>
+    <form id="treatment-form" autocomplete="off">
+      <input type="hidden" name="id" data-type="int">
+      <div class="row3">
+        <div class="field"><label for="t-cert">Certificate number</label><input type="text" id="t-cert" name="certNo" required></div>
+        <div class="field"><label for="t-provider">Treatment provider</label><input type="text" id="t-provider" name="provider"></div>
+        <div class="field"><label for="t-acc">Provider accreditation no.</label><input type="text" id="t-acc" name="accreditation"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="t-ship">Shipment</label><select id="t-ship" name="shipmentId" data-type="int"></select></div>
+        <div class="field"><label for="t-method">Method</label><select id="t-method" name="method" required></select></div>
+        <div class="field"><label for="t-schedule">Check against schedule</label><select id="t-schedule" name="scheduleId"></select></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="t-date">Treatment date</label><div class="inp"><input type="date" id="t-date" name="date" required></div></div>
+        <div class="field"><label for="t-chem">Chemical (active ingredient)</label><input type="text" id="t-chem" name="chemical"></div>
+        <div class="field"><label for="t-covers">Covers</label><input type="text" id="t-covers" name="covers" placeholder="commodity, pallets, both"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="t-dose">Dose applied <span class="hint">g/m³</span></label><input type="number" step="any" min="0" id="t-dose" name="doseGPerM3" data-type="float"></div>
+        <div class="field"><label for="t-exp">Exposure <span class="hint">hours</span></label><input type="number" step="any" min="0" id="t-exp" name="exposureHours" data-type="float"></div>
+        <div class="field"><label for="t-temp">Temperature <span class="hint">°C during fumigation</span></label><input type="number" step="any" id="t-temp" name="tempC" data-type="float"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="t-core">Core temperature <span class="hint">°C, heat treatment</span></label><input type="number" step="any" id="t-core" name="coreTempC" data-type="float"></div>
+        <div class="field"><label for="t-mins">Minutes at core temperature</label><input type="number" step="any" min="0" id="t-mins" name="coreMinutes" data-type="float"></div>
+        <div class="field"><label for="t-notes">Notes</label><input type="text" id="t-notes" name="notes"></div>
+      </div>
+      <div class="field">
+        <label for="t-readings">Gas readings <span class="hint">one per line: hour, then g/m³ — e.g. "0 48", "2 40", "24 30"</span></label>
+        <textarea id="t-readings" rows="4"></textarea>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save certificate</button>
+        <button class="btn ghost" type="button" id="treatment-reset">Clear form</button>
+      </div>
+    </form>
+    <div class="tablewrap">
+      <table class="breakdown board" id="treatment-table">
+        <thead><tr><th>Check</th><th>Certificate</th><th>Method</th><th>Date</th><th>Shipment</th><th>Findings</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="treatment-empty" hidden>No certificates logged yet.</p>
+    <p class="note">A certificate is checked against the schedule you pick: dose, exposure, temperature, final gas concentration and concentration × time worked out from the readings by the trapezoidal rule. Incomplete means a figure the schedule needs was not recorded.</p>
+  </section>
+
+  <!-- destination rules -->
+  <section class="card panel" id="panel-rules" hidden>
+    <h2>Destination rules you have looked up</h2>
+    <p class="hint">Record what the destination's plant-protection organisation or your import permit says. Use * for any country or any commodity. The most specific rule wins, field by field. Nothing here is pre-filled: import conditions change and only the destination's current text counts.</p>
+    <form id="rule-form" autocomplete="off">
+      <input type="hidden" name="id" data-type="int">
+      <div class="row3">
+        <div class="field"><label for="r-country">Country <span class="hint">or *</span></label><input type="text" id="r-country" name="country" list="countries"></div>
+        <div class="field"><label for="r-commodity">Commodity <span class="hint">or *</span></label><input type="text" id="r-commodity" name="commodity" list="commodities"></div>
+        <div class="field"><label for="r-checked">Checked on</label><div class="inp"><input type="date" id="r-checked" name="checkedOn"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="r-phyto">Phytosanitary certificate</label>
+          <select id="r-phyto" name="phyto"><option value="">Not recorded</option><option value="yes">Required</option><option value="no">Not required</option></select></div>
+        <div class="field"><label for="r-permit">Import permit</label>
+          <select id="r-permit" name="importPermit"><option value="">Not recorded</option><option value="yes">Required</option><option value="no">Not required</option></select></div>
+        <div class="field"><label for="r-treatment">Treatment of the commodity</label><select id="r-treatment" name="treatment"></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="r-schedule">Schedule</label><select id="r-schedule" name="scheduleId"></select></div>
+        <div class="field"><label for="r-source">Source <span class="hint">where you read it</span></label><input type="text" id="r-source" name="source"></div>
+      </div>
+      <div class="field"><label for="r-ad">Additional declaration wording</label><input type="text" id="r-ad" name="additionalDeclaration"></div>
+      <div class="field"><label for="r-notes">Notes</label><input type="text" id="r-notes" name="notes"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save rule</button>
+        <button class="btn ghost" type="button" id="rule-reset">Clear form</button>
+      </div>
+    </form>
+    <div class="tablewrap">
+      <table class="breakdown board" id="rule-table">
+        <thead><tr><th>Country</th><th>Commodity</th><th>Phyto</th><th>Permit</th><th>Treatment</th><th>Checked</th><th>Source</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="rule-empty" hidden>No rules yet. Without one, a shipment's need for a certificate is estimated from its ISPM 32 category and marked to check.</p>
+  </section>
+
+  <!-- schedules -->
+  <section class="card panel" id="panel-schedules" hidden>
+    <h2>Treatment schedules</h2>
+    <p class="hint">The minimum a treatment must achieve. The ISPM 15 wood-packaging schedules ship as a start; the methyl bromide bands are marked <em>check current rules</em>. Add the commodity schedule your destination or import permit names.</p>
+    <form id="schedule-form" autocomplete="off">
+      <div class="row3">
+        <div class="field"><label for="c-id">Short id</label><input type="text" id="c-id" name="id" required></div>
+        <div class="field"><label for="c-name">Name</label><input type="text" id="c-name" name="name" required></div>
+        <div class="field"><label for="c-method">Method</label><select id="c-method" name="method" required></select></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="c-mintemp">Minimum temperature <span class="hint">°C</span></label><input type="number" step="any" id="c-mintemp" name="minTempC" data-type="float"></div>
+        <div class="field"><label for="c-dose">Minimum dose <span class="hint">g/m³</span></label><input type="number" step="any" min="0" id="c-dose" name="doseGPerM3" data-type="float"></div>
+        <div class="field"><label for="c-exp">Minimum exposure <span class="hint">hours</span></label><input type="number" step="any" min="0" id="c-exp" name="exposureHours" data-type="float"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="c-final">Minimum final concentration <span class="hint">g/m³</span></label><input type="number" step="any" min="0" id="c-final" name="minFinalGPerM3" data-type="float"></div>
+        <div class="field"><label for="c-ct">Minimum CT <span class="hint">g·h/m³</span></label><input type="number" step="any" min="0" id="c-ct" name="minCT" data-type="float"></div>
+        <div class="field"><label for="c-source">Source</label><input type="text" id="c-source" name="source"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="c-core">Minimum core temperature <span class="hint">°C</span></label><input type="number" step="any" id="c-core" name="coreTempC" data-type="float"></div>
+        <div class="field"><label for="c-mins">Minimum minutes at core</label><input type="number" step="any" min="0" id="c-mins" name="coreMinutes" data-type="float"></div>
+        <div class="field checkfield"><label><input type="checkbox" name="checkCurrent" data-type="bool"> Check current rules</label></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save schedule</button>
+        <button class="btn ghost" type="button" id="schedule-reset">Clear form</button>
+      </div>
+    </form>
+    <div class="tablewrap">
+      <table class="breakdown board" id="schedule-table">
+        <thead><tr><th>Schedule</th><th>Method</th><th>Minimums</th><th>Source</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- settings -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Exporter and planning settings</h2>
+    <form id="settings-form" autocomplete="off">
+      <h3 class="sub">Exporter, as printed on every application</h3>
+      <div class="row2">
+        <div class="field"><label for="p-name">Exporter name</label><input type="text" id="p-name" name="profile.name"></div>
+        <div class="field"><label for="p-reg">Registration <span class="hint">IEC, BPI registration or similar</span></label><input type="text" id="p-reg" name="profile.registration"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="p-addr">Address</label><input type="text" id="p-addr" name="profile.address"></div>
+        <div class="field"><label for="p-contact">Contact</label><input type="text" id="p-contact" name="profile.contact"></div>
+      </div>
+      <h3 class="sub">Lead times — your own, in calendar days</h3>
+      <div class="row3">
+        <div class="field"><label for="g-fum">Book fumigator ahead</label><input type="number" min="0" max="365" id="g-fum" name="settings.fumigatorLeadDays" data-type="int"></div>
+        <div class="field"><label for="g-treat">Treatment, start to certificate</label><input type="number" min="0" max="365" id="g-treat" name="settings.treatmentDays" data-type="int"></div>
+        <div class="field"><label for="g-insp">Book inspection ahead</label><input type="number" min="0" max="365" id="g-insp" name="settings.inspectionLeadDays" data-type="int"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="g-cert">Inspection to certificate</label><input type="number" min="0" max="365" id="g-cert" name="settings.inspectionToCertDay" data-type="int"></div>
+        <div class="field"><label for="g-buf">Cut-off before sailing <span class="hint">when no cut-off is entered</span></label><input type="number" min="0" max="365" id="g-buf" name="settings.cutoffBufferDays" data-type="int"></div>
+        <div class="field"><label for="g-rem">Remind me this many days ahead</label><input type="number" min="0" max="365" id="g-rem" name="settings.remindDays" data-type="int"></div>
+      </div>
+      <div class="field"><label for="g-age">Longest gap from treatment to sailing <span class="hint">0 = no limit · check current rules for your destination</span></label><input type="number" min="0" max="365" id="g-age" name="settings.treatmentMaxAgeDays" data-type="int"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save settings</button>
+        <a class="btn ghost" href="api/backup.json">Download a backup</a>
+      </div>
+    </form>
+    <p class="note">Every lead time is a convention of this tool, not a rule of any office: set them to what your fumigator, your port and your plant-quarantine office actually take.</p>
+  </section>
+
+  <datalist id="countries"></datalist>
+  <datalist id="commodities"></datalist>
+
+</main>
+
+<footer class="foot noprint">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed · a planning aid, not legal advice</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

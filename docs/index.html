@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Phytosanitary &amp; Fumigation Organizer · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for agri exporters in India and the Philippines: records what each destination asks for, drafts the plant-quarantine application in the ISPM 12 model-certificate fields, checks fumigation and treatment certificates against their schedules, and works back from the cargo cut-off to say when to book the fumigator and the inspection.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Phyto &amp; Fumigation <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agri export · India and the Philippines</p>
+    <h1>Phytosanitary and fumigation organizer</h1>
+    <p class="lede">Perishable shipments rot while the phytosanitary certificate waits on a fumigation certificate that waits on a fumigator nobody booked. This keeps the destination's requirement, the treatment certificates and the vessel's cut-off in one place, and tells you the date each step has to happen by.</p>
+    <div class="who">
+      <span class="pill">Agri and processed-plant-product exporters</span>
+      <span class="pill reg">IPPC · ISPM 12 · ISPM 15 · ISPM 32 · DIP Act 1914 · PD 1433</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p><strong>It tells you what the destination asks for.</strong> For each shipment — destination, commodity, how it is packed — it answers four questions: is a phytosanitary certificate needed, is an import permit needed, does the commodity need a treatment, and does the packaging need ISPM 15 treatment. The answers come from <em>destination rules you record</em> when you look up the importing country's conditions, with the source and the date you checked. The most specific rule wins, field by field. Where you have recorded nothing, it falls back on the ISPM 32 commodity category and says plainly that it is an estimate to check — it never reports "not required" for something nobody looked up.</p>
+
+    <p><strong>It drafts the plant-quarantine application.</strong> One sheet per shipment, laid out in the fields of the model phytosanitary certificate in ISPM 12 — exporter, consignee, packages, distinguishing marks, place of origin, conveyance, point of entry, produce and quantity, botanical name, additional declaration, and the treatment block (date, treatment, chemical, duration and temperature, concentration). Blank required fields are listed in red. Print it, or download it as text to key into your plant-quarantine office's own system.</p>
+
+    <p><strong>It logs and checks treatment certificates.</strong> Each fumigation or heat-treatment certificate is recorded with its provider, accreditation number and figures, linked to a shipment, and checked against a schedule: dose, exposure, temperature, the final gas concentration and the concentration × time worked out from the readings. A certificate dated after sailing, or older than the limit you set, fails.</p>
+
+    <p><strong>It reminds you to book in time for the vessel.</strong> Working backwards from the cargo cut-off it gives the latest date to book the fumigator, start treatment, have the certificate, book the inspection, be inspected, and have the phytosanitary certificate in hand. Every step is marked overdue, due soon, on track or done, and the shipments board puts the most urgent at the top.</p>
+
+    <h2>A worked example</h2>
+    <p>Fresh mango to Japan, packed on solid-wood pallets. Cargo cut-off 14 December, sailing 16 December. You have recorded a rule for Japan · Fresh mango saying a certificate is required with vapour heat treatment. With the default lead times:</p>
+    <pre>Book the fumigator / treatment provider   by 8 Dec   (treatment start − 2)
+Book the plant-quarantine inspection      by 9 Dec   (inspection − 3)
+Treatment starts                          by 10 Dec  (finished − 2)
+Treatment finished, certificate logged    by 12 Dec  (= inspection)
+Inspection of the consignment             by 12 Dec  (cut-off − 2)
+Phytosanitary certificate in hand         by 14 Dec  (cut-off)</pre>
+    <p>Two treatments are needed — vapour heat on the fruit from your rule, and ISPM 15 on the pallets because they are solid wood. A heat-treatment certificate for the pallets showing 56 °C at the core for 30 minutes passes the ISPM 15 heat schedule. A methyl bromide log with readings of 48, 40, 36 and 30 g/m³ at 0, 2, 4 and 24 hours gives a CT of 824 g·h/m³ by the trapezoidal rule, which meets the 16 °C band as shipped (800) and fails the 10 °C band (900).</p>
+
+    <h2>The rules it implements</h2>
+    <ul>
+      <li><strong>International Plant Protection Convention (IPPC)</strong> — phytosanitary certificates are issued by the exporting country's national plant protection organisation to the importing country's requirements. This tool records those requirements; it does not invent them.</li>
+      <li><strong>ISPM 12, Phytosanitary certificates</strong> — the model certificate whose fields the application follows.</li>
+      <li><strong>ISPM 15, Regulation of wood packaging material in international trade</strong> — solid wood packaging must be treated by an approved measure and marked. Heat treatment of 56 °C at the core for 30 continuous minutes is shipped as a schedule; the methyl bromide bands are shipped as we read Annex 1 and labelled <em>check current rules</em>. Processed wood such as plywood, particle board, OSB and veneer is outside it.</li>
+      <li><strong>ISPM 32, Categorization of commodities according to their pest risk</strong> — categories 1 to 4, used only as the fallback estimate when you have not recorded a rule.</li>
+      <li><strong>India</strong> — plant quarantine under the <strong>Destructive Insects and Pests Act, 1914</strong>, administered by the Directorate of Plant Protection, Quarantine &amp; Storage (DPPQS), the national plant protection organisation that issues export phytosanitary certificates.</li>
+      <li><strong>Philippines</strong> — the <strong>Plant Quarantine Law of 1978 (Presidential Decree No. 1433)</strong>, administered by the Bureau of Plant Industry, which inspects and certifies plant exports.</li>
+      <li><strong>Montreal Protocol</strong> — methyl bromide is phased out except for quarantine and pre-shipment use; a rule asking for MB carries a note to confirm the destination still accepts it.</li>
+    </ul>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/phytosanitary-fumigation-organizer
+cd phytosanitary-fumigation-organizer
+go build -o phytosanitary-fumigation-organizer .
+./phytosanitary-fumigation-organizer
+
+# choose a different port or data file
+./phytosanitary-fumigation-organizer -addr 127.0.0.1:8137 -data ~/phyto.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to loopback, so it is not reachable from your network unless you change <code>-addr</code>. Start under <strong>Exporter &amp; settings</strong>, record a destination rule, then add a shipment.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file at the path given by <code>-data</code>, written with owner-only permissions and atomically, so an interrupted write cannot corrupt it. No certificate image is uploaded or stored — only the figures and numbers you type. The tool makes <strong>no outbound network call</strong>: no account, no telemetry, no connection to any government portal.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Destination requirement</h3><p>Phyto, import permit, commodity treatment and ISPM 15 for each shipment, from the rules you recorded, each answer showing which rule and which source.</p></div>
+      <div class="feat"><h3>Application draft</h3><p>The ISPM 12 model-certificate fields, filled from the shipment, your profile and the logged treatments, with every gap listed.</p></div>
+      <div class="feat"><h3>Certificate checks</h3><p>Dose, exposure, temperature, final concentration and CT from the gas readings; core temperature and minutes for heat treatment; timing against the sailing date.</p></div>
+      <div class="feat"><h3>Back from the cut-off</h3><p>Six dated steps per shipment, overdue and due-soon flagged, worked from your own lead times.</p></div>
+      <div class="feat"><h3>Editable schedules</h3><p>ISPM 15 to start; add the commodity schedule your import permit names. Figures you have not confirmed carry a <em>check current rules</em> label.</p></div>
+      <div class="feat"><h3>Stale-rule warnings</h3><p>A rule checked more than a year ago, or never dated, is flagged on every shipment it applies to.</p></div>
+    </div>
+
+    <div class="note">
+      <p><strong>Scope and accuracy.</strong> This is a planning aid, not legal advice and not a filing service. It ships no country's import conditions: what a destination requires changes and only its current text counts, so you record it. The ISPM 32 fallback is an estimate. The methyl bromide figures are labelled to check. Lead times are this tool's conventions in calendar days, not rules of any office. Confirm every requirement with the destination's plant protection organisation, your import permit, DPPQS or the Bureau of Plant Industry before you act.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# the built binary
+/phytosanitary-fumigation-organizer
+/phytosanitary-fumigation-organizer.exe
+
+# your data — shipments, consignees, certificates; never commit it
+*-data.json
+*-data.json.tmp-*
+*-backup.json
+phyto-application-*.txt
+
+# local scratch
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
